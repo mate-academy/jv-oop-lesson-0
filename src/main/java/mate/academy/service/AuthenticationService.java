@@ -11,6 +11,21 @@ public class AuthenticationService {
      * Return false in any other cases.
      */
     public boolean login(String email, String password) {
-        return false;
+        String loginEmail = email;
+        String loginPassword = password;
+        int confirmation = 0;
+        int userLength = UserService.getNumOfElement();
+        for (int i = 0; i < userLength; i++) {
+            if ((UserService.getUserEmail(i) == loginEmail)
+                    && (UserService.getUserPassword(i) == loginPassword)) {
+                confirmation++;
+            }
+        }
+        if (confirmation == 0) {
+            return false;
+        } else {
+            return true;
+        }
+
     }
 }
