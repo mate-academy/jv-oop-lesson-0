@@ -1,5 +1,8 @@
 package mate.academy.service;
 
+import java.util.Objects;
+import mate.academy.model.User;
+
 public class AuthenticationService {
     /**
      * Imagine that some user wants to login to your site.
@@ -10,22 +13,10 @@ public class AuthenticationService {
      * @return true if user by email exists and passed password is equal to user's password.
      * Return false in any other cases.
      */
-    public boolean login(String email, String password) {
-        String loginEmail = email;
-        String loginPassword = password;
-        int confirmation = 0;
-        int userLength = UserService.getNumOfElement();
-        for (int i = 0; i < userLength; i++) {
-            if ((UserService.getUserEmail(i) == loginEmail)
-                    && (UserService.getUserPassword(i) == loginPassword)) {
-                confirmation++;
-            }
-        }
-        if (confirmation == 0) {
-            return false;
-        } else {
-            return true;
-        }
+    private final UserService userService = new UserService();
 
+    public boolean login(String email, String password) {
+        User user = userService.findByEmail(email);
+        return user != null && (Objects.equals(user.getPassword(),password));
     }
 }
